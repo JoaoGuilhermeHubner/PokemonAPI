@@ -1,0 +1,16 @@
+﻿{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*"
+}
+
+// SQLite connection used by EF Core
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Data Source=cosmetics.db"
+  }
+}

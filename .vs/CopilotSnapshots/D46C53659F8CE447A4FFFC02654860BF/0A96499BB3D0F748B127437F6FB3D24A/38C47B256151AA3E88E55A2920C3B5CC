@@ -1,0 +1,24 @@
+﻿
+using CosmeticsApi.DTOs;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+
+namespace CosmeticsApi.Controllers
+{
+    [Route("products")]
+    [ApiController]
+    public class CardsController : ControllerBase
+    {
+        [HttpGet]
+        public IActionResult Get()
+        {
+            return Ok("Funcionando!");
+        }
+       
+        [HttpPost]
+        public IActionResult Post(CardsRequest request)
+        {
+            return Ok("Produto " + request.Nome + " criado!");
+        }
+    }
+}

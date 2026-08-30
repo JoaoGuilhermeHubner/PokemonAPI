@@ -1,0 +1,60 @@
+﻿📁 Controllers
+ ├── CartasController.cs
+ ├── UsersController.cs        
+ └── CollectionsController.cs 
+
+📁 Services
+ ├── Interfaces/
+ │    ├── ICardsService.cs
+ │    ├── IUsersService.cs        
+ │    └── ICollectionsService.cs
+ │
+ ├── CardsService.cs
+ ├── UsersService.cs            
+ └── CollectionsService.cs      
+
+📁 Models
+ ├── Carta.cs
+ ├── User.cs                    
+ ├── Collection.cs              
+ └── CollectionCarta.cs         
+
+📁 DTOs
+ ├── CardsRequest.cs
+ ├── UserRequest.cs             
+ ├── CollectionRequest.cs      
+ └── AddCartaToCollection.cs    
+
+📁 Data
+ └── AppDbContext.cs
+
+ -OBSERAÇÂO: 
+⚠️ Coisas que estão “meia-boca” (de propósito)
+
+senha sem hash
+sem validação de email único
+sem login
+
+👉 tudo isso vem depois
+
+*🧠 Regra de ouro*
+
+👉 sempre que você quiser saber:
+
+“existe isso no banco?”
+
+👉 usa AnyAsync
+
+🔥 Próximos passos:
+1. terminar AddCarta 
+2. criar GET da coleção completa
+3. remover carta da coleção
+4. atualizar quantidade
+5. criar DTO Responses
+6. adicionar validações
+7. tratamento de erros
+8. autenticação JWT
+9. hash de senha
+10. consumir API Pokémon
+11. upload de imagem
+12. deploy da API

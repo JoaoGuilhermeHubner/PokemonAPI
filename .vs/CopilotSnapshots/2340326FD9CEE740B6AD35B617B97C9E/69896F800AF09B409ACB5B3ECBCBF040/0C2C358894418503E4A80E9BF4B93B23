@@ -1,0 +1,19 @@
+﻿using PokemonTCGApi.Common;
+using PokemonTCGApi.DTOs;
+using PokemonTCGApi.Models;
+using System.Security.Claims;
+
+namespace PokemonTCGApi.Services.Collections
+{
+    public interface ICollectionService
+    {
+        Task<Collection> CriarCollectionAsync(Guid userId);
+        Task AddCartaAsync(AddCartaRequest request);
+        Task<PaginacaoResultado<CollectionCard>> BuscarColeçõesAsync(
+
+             List<Collection> collections, int page,
+             int pageSize);
+       
+        
+    }
+}

@@ -1,0 +1,455 @@
+﻿========================
+🧠 POKEMON TCG API
+MAPA MENTAL DO SISTEMA
+========================
+
+
+📌 OBJETIVO DO SISTEMA
+--------------------------------
+Criar usuários →
+Usuários possuem coleções →
+Coleções possuem cartas →
+Cartas possuem quantidade
+
+
+🌎 FLUXO GERAL
+--------------------------------
+
+Swagger/Postman
+      ↓
+Controller
+      ↓
+Service
+      ↓
+DbContext
+      ↓
+Banco SQLite
+
+
+========================================
+📁 CONTROLLERS
+========================================
+
+FUNÇÃO:
+Receber requisições HTTP da API.
+
+Eles NÃO possuem lógica pesada.
+Eles apenas:
+
+✔ recebem dados
+✔ validam ModelState
+✔ chamam Service
+✔ retornam resposta HTTP
+
+
+----------------------------------------
+📄 CartasController.cs
+----------------------------------------
+
+Responsável pelas rotas de cartas.
+
+EXEMPLOS:
+GET /cartas
+POST /cartas
+PUT /cartas/{id}
+
+Conversa com:
+→ ICardsService
+→ CardsService
+
+
+----------------------------------------
+📄 UsersController.cs
+----------------------------------------
+
+Responsável pelas rotas de usuários.
+
+EXEMPLOS:
+POST /users
+GET /users/{id}
+
+Conversa com:
+→ IUsersService
+→ UsersService
+
+
+----------------------------------------
+📄 CollectionsController.cs
+----------------------------------------
+
+Responsável pelas coleções.
+
+EXEMPLOS:
+POST /collections
+POST /collections/add-carta
+
+Conversa com:
+→ ICollectionService
+→ CollectionService
+
+
+========================================
+📁 SERVICES
+========================================
+
+FUNÇÃO:
+Contém a REGRA DE NEGÓCIO.
+
+Aqui acontece:
+✔ validação
+✔ busca no banco
+✔ soma quantidade
+✔ criação de objetos
+✔ SaveChangesAsync()
+
+
+----------------------------------------
+📄 CardsService.cs
+----------------------------------------
+
+Gerencia cartas.
+
+Funções:
+✔ buscar cartas
+✔ adicionar cartas
+✔ editar cartas
+✔ deletar cartas
+
+Conversa com:
+→ AppDbContext
+→ Carta
+
+
+----------------------------------------
+📄 UsersService.cs
+----------------------------------------
+
+Gerencia usuários.
+
+Funções:
+✔ criar usuário
+✔ atualizar username
+✔ buscar usuário
+
+Conversa com:
+→ AppDbContext
+→ User
+
+
+----------------------------------------
+📄 CollectionService.cs
+----------------------------------------
+
+Gerencia coleções.
+
+Funções:
+✔ criar coleção
+✔ adicionar carta na coleção
+
+Conversa com:
+→ AppDbContext
+→ Collection
+→ CollectionCard
+→ Carta
+
+
+========================================
+📁 INTERFACES
+========================================
+
+FUNÇÃO:
+Definir contrato dos Services.
+
+A interface OBRIGA o service
+a implementar métodos específicos.
+
+
+----------------------------------------
+📄 ICardsService.cs
+----------------------------------------
+
+Define:
+✔ BuscarCartasAsync()
+✔ AdicionarCartasAsync()
+etc
+
+
+----------------------------------------
+📄 IUsersService.cs
+----------------------------------------
+
+Define:
+✔ AdicionarUsuarioAsync()
+✔ GetByIdAsync()
+
+
+----------------------------------------
+📄 ICollectionService.cs
+----------------------------------------
+
+Define:
+✔ CriarCollectionAsync()
+✔ AddCartaAsync()
+
+
+========================================
+📁 MODELS
+========================================
+
+FUNÇÃO:
+Representar tabelas do banco.
+
+Cada model vira tabela no SQLite.
+
+
+----------------------------------------
+📄 User.cs
+----------------------------------------
+
+Representa usuários.
+
+Possui:
+✔ Id
+✔ Nome
+✔ Email
+✔ Username
+
+Relações:
+1 User → muitas Collections
+
+
+----------------------------------------
+📄 Collection.cs
+----------------------------------------
+
+Representa coleção de cartas.
+
+Possui:
+✔ Id
+✔ UserId
+
+Relações:
+1 Collection → muitos CollectionCards
+
+
+----------------------------------------
+📄 Carta.cs
+----------------------------------------
+
+Representa carta Pokémon.
+
+Possui:
+✔ Id
+✔ Nome
+✔ Tipo
+✔ Preço
+✔ Set
+✔ Raridade
+
+
+----------------------------------------
+📄 CollectionCard.cs
+----------------------------------------
+
+TABELA DE LIGAÇÃO.
+
+FUNÇÃO:
+Conectar Collection + Carta.
+
+Também guarda:
+✔ Quantidade
+
+SEM ESSA TABELA:
+❌ não teria quantidade
+❌ não teria controle
+
+
+ESTRUTURA:
+
+Collection
+    ↓
+CollectionCard
+    ↓
+Carta
+
+
+EXEMPLO:
+
+CollectionId = A
+CartaId = Pikachu
+Quantidade = 3
+
+
+========================================
+📁 DTOs
+========================================
+
+FUNÇÃO:
+Transportar dados da API.
+
+DTO NÃO É BANCO.
+DTO NÃO TEM REGRA.
+
+É apenas entrada/saída.
+
+
+----------------------------------------
+📄 CardsRequest.cs
+----------------------------------------
+
+Dados recebidos para criar carta.
+
+
+----------------------------------------
+📄 UserRequest.cs
+----------------------------------------
+
+Dados recebidos para criar usuário.
+
+
+----------------------------------------
+📄 CollectionRequest.cs
+----------------------------------------
+
+Dados recebidos para criar coleção.
+
+
+----------------------------------------
+📄 AddCartaRequest.cs
+----------------------------------------
+
+Dados recebidos para adicionar carta.
+
+EXEMPLO:
+
+{
+  collectionId,
+  cartaId,
+  quantidade
+}
+
+
+========================================
+📁 DATA
+========================================
+
+----------------------------------------
+📄 AppDbContext.cs
+----------------------------------------
+
+FUNÇÃO:
+Conectar EF Core ao banco SQLite.
+
+Define:
+✔ tabelas
+✔ relações
+✔ DbSets
+
+EXEMPLO:
+
+DbSet<User>
+DbSet<Carta>
+DbSet<Collection>
+DbSet<CollectionCard>
+
+
+========================================
+🧠 RELAÇÃO ENTRE AS CLASSES
+========================================
+
+User
+ └── Collection
+      └── CollectionCard
+           └── Carta
+
+
+========================================
+🧠 LÓGICA DO ADD CARTA
+========================================
+
+1. Swagger envia:
+   collectionId
+   cartaId
+   quantidade
+
+2. Controller recebe AddCartaRequest
+
+3. Controller chama:
+   AddCartaAsync()
+
+4. Service verifica:
+   carta já existe?
+
+5. Se existir:
+   soma quantidade
+
+6. Se NÃO existir:
+   cria CollectionCard
+
+7. SaveChangesAsync()
+
+8. Banco salva
+
+
+========================================
+🧠 SIGNIFICADO DOS IDs
+========================================
+
+UserId
+→ referência ao usuário
+
+CollectionId
+→ referência à coleção
+
+CartaId
+→ referência à carta
+
+
+========================================
+🧠 DIFERENÇA IMPORTANTE
+========================================
+
+CollectionId
+→ apenas o ID
+
+Collection
+→ objeto completo
+
+
+EXEMPLO:
+
+Guid CollectionId
+
+Collection? Collection
+
+
+========================================
+🧠 REQUIRED vs ?
+========================================
+
+required
+→ obrigatório imediatamente
+
+?
+→ pode ser null
+→ EF preenche depois
+
+
+========================================
+🧠 REGRA FINAL
+========================================
+
+Controller
+→ recebe
+
+Service
+→ pensa
+
+Model
+→ representa banco
+
+DTO
+→ transporta dados
+
+DbContext
+→ conversa com SQLite

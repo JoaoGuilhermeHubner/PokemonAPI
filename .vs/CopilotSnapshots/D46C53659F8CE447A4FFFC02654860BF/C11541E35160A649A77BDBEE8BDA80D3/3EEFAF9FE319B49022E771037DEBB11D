@@ -1,0 +1,15 @@
+﻿using Microsoft.EntityFrameworkCore;
+using CosmeticsApi.Models;
+
+namespace CosmeticsApi.Data
+{
+    public class AppDbContext : DbContext
+    {
+        public DbSet<Carta> Cartas { get; set; }
+
+        protected override void OnConfiguring(DbContextOptionsBuilder options)
+        {
+            options.UseSqlite("Data Source=PokemonTCG.sqlite");
+        }
+    }
+}

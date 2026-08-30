@@ -1,0 +1,7 @@
+<Project>
+  <ItemGroup>
+	<!-- Central Package Management (CPM) -->
+	<!-- Suppress the SQLitePCLRaw.lib.e_sqlite3 vulnerability by using the lib.e_sqlite3 bundle -->
+	<PackageVersion Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.11" />
+  </ItemGroup>
+</Project>
